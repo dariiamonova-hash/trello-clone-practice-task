@@ -33,74 +33,152 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center px-4">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-md p-8">
+    <div
+      className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden bg-grid"
+      style={{ backgroundColor: 'var(--bg-base)' }}
+    >
+      {/* Background glows */}
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          top: '-20%', left: '30%',
+          width: '500px', height: '400px',
+          background: 'radial-gradient(ellipse, rgba(6,182,212,0.1) 0%, transparent 70%)',
+        }}
+      />
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          bottom: '-10%', right: '30%',
+          width: '500px', height: '300px',
+          background: 'radial-gradient(ellipse, rgba(99,102,241,0.1) 0%, transparent 70%)',
+        }}
+      />
+
+      <div className="w-full max-w-md relative z-10 animate-fade-in">
+        {/* Logo */}
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-gray-900">Create an account</h1>
-          <p className="text-gray-500 mt-2 text-sm">Get started with Trello Clone</p>
+          <div className="inline-flex items-center gap-3 mb-6">
+            <div
+              className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-lg font-bold"
+              style={{ background: 'linear-gradient(135deg, #6366f1, #06b6d4)' }}
+            >
+              ▦
+            </div>
+            <span
+              className="text-xl font-black tracking-widest"
+              style={{
+                fontFamily: 'Orbitron, monospace',
+                background: 'linear-gradient(90deg, #6366f1, #06b6d4)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              TASKFLOW
+            </span>
+          </div>
+          <h1
+            className="text-2xl font-bold mb-2"
+            style={{ color: 'var(--text-primary)', fontFamily: 'Exo 2, sans-serif' }}
+          >
+            Create your account
+          </h1>
+          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+            Start organizing your work today
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-              Name
-            </label>
-            <input
-              id="name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your full name"
-              autoComplete="name"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow"
-            />
-          </div>
+        {/* Card */}
+        <div
+          className="rounded-2xl p-8"
+          style={{
+            background: 'var(--bg-elevated)',
+            border: '1px solid rgba(255,255,255,0.07)',
+            boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
+          }}
+        >
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label
+                htmlFor="name"
+                className="block mb-2"
+                style={{ color: 'var(--text-muted)', fontFamily: 'Orbitron, monospace', fontSize: '0.65rem', letterSpacing: '0.12em', fontWeight: 700 }}
+              >
+                DISPLAY NAME
+              </label>
+              <input
+                id="name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your full name"
+                autoComplete="name"
+                className="input-dark w-full rounded-lg px-4 py-2.5 text-sm"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              autoComplete="email"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow"
-            />
-          </div>
+            <div>
+              <label
+                htmlFor="email"
+                className="block mb-2"
+                style={{ color: 'var(--text-muted)', fontFamily: 'Orbitron, monospace', fontSize: '0.65rem', letterSpacing: '0.12em', fontWeight: 700 }}
+              >
+                EMAIL
+              </label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                autoComplete="email"
+                className="input-dark w-full rounded-lg px-4 py-2.5 text-sm"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 8 characters"
-              autoComplete="new-password"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow"
-            />
-          </div>
+            <div>
+              <label
+                htmlFor="password"
+                className="block mb-2"
+                style={{ color: 'var(--text-muted)', fontFamily: 'Orbitron, monospace', fontSize: '0.65rem', letterSpacing: '0.12em', fontWeight: 700 }}
+              >
+                PASSWORD
+              </label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="At least 8 characters"
+                autoComplete="new-password"
+                className="input-dark w-full rounded-lg px-4 py-2.5 text-sm"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 text-white py-2.5 rounded-lg font-medium hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-glow w-full py-3 rounded-xl font-semibold text-sm tracking-wide mt-2"
+            >
+              {loading ? 'Creating account...' : 'Create Account'}
+            </button>
+          </form>
+
+          <div
+            className="mt-6 pt-6 text-center text-sm"
+            style={{ borderTop: '1px solid rgba(255,255,255,0.05)', color: 'var(--text-muted)' }}
           >
-            {loading ? 'Creating account...' : 'Sign up'}
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-gray-500 mt-6">
-          Already have an account?{' '}
-          <Link to="/login" className="text-blue-600 hover:text-blue-700 font-medium">
-            Log in
-          </Link>
-        </p>
+            Already have an account?{' '}
+            <Link
+              to="/login"
+              className="font-semibold transition-colors"
+              style={{ color: 'var(--accent-cyan)' }}
+            >
+              Sign in
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );
