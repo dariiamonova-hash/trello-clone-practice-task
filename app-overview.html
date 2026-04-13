@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trello Clone — App Overview</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d2e;
+      --surface2: #222640;
+      --border: rgba(255,255,255,0.08);
+      --accent: #5b6ef5;
+      --accent2: #06b6d4;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(91,110,245,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .logo-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #5b6ef5, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-top: 8px;
+      max-width: 600px;
+      margin-left: auto; margin-right: auto;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .badge {
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: 1px solid;
+    }
+    .badge-blue  { background: rgba(91,110,245,0.12); border-color: rgba(91,110,245,0.4); color: #818cf8; }
+    .badge-cyan  { background: rgba(6,182,212,0.12);  border-color: rgba(6,182,212,0.4);  color: #22d3ee; }
+    .badge-green { background: rgba(34,197,94,0.12);  border-color: rgba(34,197,94,0.4);  color: #4ade80; }
+
+    /* NAV TABS */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      background: rgba(15,17,23,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    nav a {
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    nav a:hover, nav a.active {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    /* MAIN LAYOUT */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    section {
+      margin-bottom: 72px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .section-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .icon-product  { background: rgba(91,110,245,0.15); }
+    .icon-arch     { background: rgba(6,182,212,0.15); }
+    .icon-tests    { background: rgba(34,197,94,0.15); }
+
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    p { color: #94a3b8; margin-bottom: 12px; }
+
+    /* CARDS GRID */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(91,110,245,0.3);
+      transform: translateY(-2px);
+    }
+    .card-icon { font-size: 28px; margin-bottom: 12px; }
+    .card h3 { font-size: 0.95rem; margin-bottom: 6px; }
+    .card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+    /* FEATURE LIST */
+    .feature-list {
+      display: grid;
+      gap: 8px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .feature-item .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    /* STACK TABLE */
+    .stack-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .stack-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .stack-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .stack-value {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .stack-value span {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 2px 10px;
+      border-radius: 4px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: #a5b4fc;
+    }
+
+    /* DATABASE SCHEMA */
+    .schema-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .model-header {
+      padding: 10px 16px;
+      background: linear-gradient(135deg, rgba(91,110,245,0.2), rgba(6,182,212,0.1));
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #a5b4fc;
+    }
+    .model-fields {
+      padding: 10px 16px;
+      display: grid;
+      gap: 4px;
+    }
+    .field {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+    .field-name { color: var(--text); }
+    .field-type { color: var(--muted); font-style: italic; }
+
+    /* API ROUTES */
+    .route-group { margin-bottom: 20px; }
+    .route-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+    .route {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      font-family: 'Courier New', monospace;
+    }
+    .method {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      min-width: 44px;
+      text-align: center;
+    }
+    .GET    { background: rgba(34,197,94,0.15);  color: #4ade80; }
+    .POST   { background: rgba(91,110,245,0.15); color: #818cf8; }
+    .PATCH  { background: rgba(234,179,8,0.15);  color: #facc15; }
+    .DELETE { background: rgba(239,68,68,0.15);  color: #f87171; }
+
+    .auth-tag {
+      margin-left: auto;
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: var(--surface2);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* TEST STATS */
+    .test-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+    /* TEST SUITES */
+    .test-suite {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .suite-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .suite-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .tag-jest      { background: rgba(239,68,68,0.12); color: #f87171; }
+    .tag-vitest    { background: rgba(91,110,245,0.12); color: #a5b4fc; }
+    .tag-playwright{ background: rgba(34,197,94,0.12);  color: #4ade80; }
+
+    .suite-file { font-size: 0.85rem; color: #a5b4fc; font-family: monospace; }
+    .suite-lines { margin-left: auto; font-size: 0.78rem; color: var(--muted); }
+
+    .suite-cases {
+      padding: 10px 18px;
+      display: grid;
+      gap: 4px;
+    }
+    .test-case {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      padding: 3px 0;
+    }
+    .test-case::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    /* DIVIDER */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 2rem; }
+      .test-stats { grid-template-columns: 1fr; }
+      .stack-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">📋</div>
+    <h1>Trello Clone</h1>
+  </div>
+  <p class="subtitle">A full-stack project management app — boards, lists, cards, drag-and-drop, and JWT authentication.</p>
+  <div class="badges">
+    <span class="badge badge-blue">React 18 + Vite</span>
+    <span class="badge badge-cyan">Node.js + Express</span>
+    <span class="badge badge-green">PostgreSQL + Prisma</span>
+    <span class="badge badge-blue">JWT Auth</span>
+    <span class="badge badge-cyan">Drag & Drop</span>
+    <span class="badge badge-green">E2E Tested</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#product" class="active">Product</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#tests">Tests</a>
+</nav>
+
+<main>
+
+  <!-- ===== PRODUCT ===== -->
+  <section id="product">
+    <div class="section-header">
+      <div class="section-icon icon-product">🚀</div>
+      <div>
+        <h2>Product Overview</h2>
+        <p style="margin:0;font-size:0.9rem;">What users can do with this application</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:28px;">
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>Authentication</h3>
+        <p>Register, log in, and stay signed in with automatic token refresh. Access tokens stay in memory (XSS-safe), refresh tokens in httpOnly cookies.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📌</div>
+        <h3>Boards</h3>
+        <p>Create multiple boards with custom titles and colors. Each board is private to its owner, accessible from a personal dashboard grid.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Lists</h3>
+        <p>Organize work into named lists within a board. Reorder lists by dragging horizontally. Changes persist instantly.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🃏</div>
+        <h3>Cards</h3>
+        <p>Create cards with titles, descriptions, and due dates. Move cards between lists or reorder within a list via drag and drop.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏷️</div>
+        <h3>Labels</h3>
+        <p>Tag cards with colored labels (6 preset colors). Labels appear on card tiles for quick visual scanning.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <h3>Checklists</h3>
+        <p>Add multiple checklists to any card. Create items, check them off, and track progress with a counter shown on the card tile.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📅</div>
+        <h3>Due Dates</h3>
+        <p>Set due dates on cards. Badge color indicates status: red (overdue), yellow (due within 5 days), neutral (upcoming).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🖱️</div>
+        <h3>Drag & Drop</h3>
+        <p>Reorder lists and cards with smooth drag-and-drop interactions. Optimistic UI updates roll back if the server request fails.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:12px; color: var(--muted); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em;">Key user flows</h3>
+    <div class="feature-list">
+      <div class="feature-item"><div class="dot"></div><span>Register or log in → land on the boards dashboard</span></div>
+      <div class="feature-item"><div class="dot"></div><span>Create a new board, choose a color, click to enter it</span></div>
+      <div class="feature-item"><div class="dot"></div><span>Add lists ("To Do", "In Progress", "Done") to structure work</span></div>
+      <div class="feature-item"><div class="dot"></div><span>Add cards to lists, click to open a detailed modal</span></div>
+      <div class="feature-item"><div class="dot"></div><span>Edit description, attach labels, create checklists, set a due date</span></div>
+      <div class="feature-item"><div class="dot"></div><span>Drag cards between lists to move them through a workflow</span></div>
+      <div class="feature-item"><div class="dot"></div><span>New users automatically receive a seeded demo board on registration</span></div>
+    </div>
+  </section>
+
+  <!-- ===== ARCHITECTURE ===== -->
+  <section id="architecture">
+    <div class="section-header">
+      <div class="section-icon icon-arch">⚙️</div>
+      <div>
+        <h2>Architecture & Tech Stack</h2>
+        <p style="margin:0;font-size:0.9rem;">How the system is built and how layers communicate</p>
+      </div>
+    </div>
+
+    <div class="stack-grid" style="margin-bottom:32px;">
+      <div class="stack-row">
+        <div class="stack-label">Frontend</div>
+        <div class="stack-value"><span>React 18</span><span>Vite 5</span><span>Tailwind CSS 3</span><span>React Router 6</span><span>Axios</span><span>@hello-pangea/dnd</span><span>react-hot-toast</span></div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label">Backend</div>
+        <div class="stack-value"><span>Node.js</span><span>Express 4</span><span>ES Modules</span><span>Prisma 6</span><span>Zod</span><span>bcryptjs</span><span>jsonwebtoken</span></div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label">Database</div>
+        <div class="stack-value"><span>PostgreSQL</span><span>Prisma ORM</span><span>CUID keys</span><span>Cascade deletes</span><span>Float positions</span></div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label">Auth</div>
+        <div class="stack-value"><span>JWT access tokens (15m)</span><span>Refresh tokens (7d)</span><span>httpOnly cookies</span><span>Token in React state</span></div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label">Communication</div>
+        <div class="stack-value"><span>REST API</span><span>JSON responses</span><span>Bearer token header</span><span>CORS with credentials</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:16px;">Database Schema</h3>
+    <div class="schema-grid" style="margin-bottom:32px;">
+      <div class="model-card">
+        <div class="model-header">User</div>
+        <div class="model-fields">
+          <div class="field"><span class="field-name">id</span><span class="field-type">cuid</span></div>
+          <div class="field"><span class="field-name">email</span><span class="field-type">String @unique</span></div>
+          <div class="field"><span class="field-name">password</span><span class="field-type">String (bcrypt)</span></div>
+          <div class="field"><span class="field-name">name</span><span class="field-type">String</span></div>
+          <div class="field"><span class="field-name">boards</span><span class="field-type">Board[]</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-header">Board</div>
+        <div class="model-fields">
+          <div class="field"><span class="field-name">id</span><span class="field-type">cuid</span></div>
+          <div class="field"><span class="field-name">title</span><span class="field-type">String</span></div>
+          <div class="field"><span class="field-name">color</span><span class="field-type">String (hex)</span></div>
+          <div class="field"><span class="field-name">ownerId</span><span class="field-type">→ User</span></div>
+          <div class="field"><span class="field-name">lists</span><span class="field-type">List[]</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-header">List</div>
+        <div class="model-fields">
+          <div class="field"><span class="field-name">id</span><span class="field-type">cuid</span></div>
+          <div class="field"><span class="field-name">title</span><span class="field-type">String</span></div>
+          <div class="field"><span class="field-name">position</span><span class="field-type">Float</span></div>
+          <div class="field"><span class="field-name">boardId</span><span class="field-type">→ Board</span></div>
+          <div class="field"><span class="field-name">cards</span><span class="field-type">Card[]</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-header">Card</div>
+        <div class="model-fields">
+          <div class="field"><span class="field-name">id</span><span class="field-type">cuid</span></div>
+          <div class="field"><span class="field-name">title</span><span class="field-type">String</span></div>
+          <div class="field"><span class="field-name">description</span><span class="field-type">String?</span></div>
+          <div class="field"><span class="field-name">position</span><span class="field-type">Float</span></div>
+          <div class="field"><span class="field-name">dueDate</span><span class="field-type">DateTime?</span></div>
+          <div class="field"><span class="field-name">listId</span><span class="field-type">→ List</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-header">Label</div>
+        <div class="model-fields">
+          <div class="field"><span class="field-name">id</span><span class="field-type">cuid</span></div>
+          <div class="field"><span class="field-name">text</span><span class="field-type">String</span></div>
+          <div class="field"><span class="field-name">color</span><span class="field-type">String (hex)</span></div>
+          <div class="field"><span class="field-name">cardId</span><span class="field-type">→ Card</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-header">Checklist</div>
+        <div class="model-fields">
+          <div class="field"><span class="field-name">id</span><span class="field-type">cuid</span></div>
+          <div class="field"><span class="field-name">title</span><span class="field-type">String</span></div>
+          <div class="field"><span class="field-name">cardId</span><span class="field-type">→ Card</span></div>
+          <div class="field"><span class="field-name">items</span><span class="field-type">ChecklistItem[]</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-header">ChecklistItem</div>
+        <div class="model-fields">
+          <div class="field"><span class="field-name">id</span><span class="field-type">cuid</span></div>
+          <div class="field"><span class="field-name">text</span><span class="field-type">String</span></div>
+          <div class="field"><span class="field-name">checked</span><span class="field-type">Boolean</span></div>
+          <div class="field"><span class="field-name">checklistId</span><span class="field-type">→ Checklist</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:16px;">API Routes</h3>
+    <div class="route-group">
+      <div class="route-group-title">Auth</div>
+      <div class="route"><span class="method POST">POST</span>/api/auth/register</div>
+      <div class="route"><span class="method POST">POST</span>/api/auth/login</div>
+      <div class="route"><span class="method POST">POST</span>/api/auth/refresh</div>
+      <div class="route"><span class="method POST">POST</span>/api/auth/logout<span class="auth-tag">JWT</span></div>
+    </div>
+    <div class="route-group">
+      <div class="route-group-title">Boards</div>
+      <div class="route"><span class="method GET">GET</span>/api/boards<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method POST">POST</span>/api/boards<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method GET">GET</span>/api/boards/:id<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method PATCH">PATCH</span>/api/boards/:id<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method DELETE">DELETE</span>/api/boards/:id<span class="auth-tag">JWT</span></div>
+    </div>
+    <div class="route-group">
+      <div class="route-group-title">Lists</div>
+      <div class="route"><span class="method POST">POST</span>/api/boards/:boardId/lists<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method PATCH">PATCH</span>/api/boards/:boardId/lists/:id<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method PATCH">PATCH</span>/api/boards/:boardId/lists/:id/move<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method DELETE">DELETE</span>/api/boards/:boardId/lists/:id<span class="auth-tag">JWT</span></div>
+    </div>
+    <div class="route-group">
+      <div class="route-group-title">Cards & Details</div>
+      <div class="route"><span class="method POST">POST</span>/api/lists/:listId/cards<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method PATCH">PATCH</span>/api/lists/:listId/cards/:id<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method DELETE">DELETE</span>/api/lists/:listId/cards/:id<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method GET">GET</span>/api/cards/:cardId<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method POST">POST</span>/api/cards/:cardId/labels<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method DELETE">DELETE</span>/api/cards/:cardId/labels/:labelId<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method POST">POST</span>/api/cards/:cardId/checklists<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method DELETE">DELETE</span>/api/cards/:cardId/checklists/:checklistId<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method POST">POST</span>/api/cards/:cardId/checklists/:checklistId/items<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method PATCH">PATCH</span>/api/cards/:cardId/checklists/:checklistId/items/:itemId<span class="auth-tag">JWT</span></div>
+      <div class="route"><span class="method DELETE">DELETE</span>/api/cards/:cardId/checklists/:checklistId/items/:itemId<span class="auth-tag">JWT</span></div>
+    </div>
+  </section>
+
+  <!-- ===== TESTS ===== -->
+  <section id="tests">
+    <div class="section-header">
+      <div class="section-icon icon-tests">🧪</div>
+      <div>
+        <h2>Tests</h2>
+        <p style="margin:0;font-size:0.9rem;">Three layers of testing: server, client, and end-to-end</p>
+      </div>
+    </div>
+
+    <div class="test-stats">
+      <div class="stat-card">
+        <div class="stat-number">14</div>
+        <div class="stat-label">Test files total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2,558</div>
+        <div class="stat-label">Lines of test code</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Test frameworks</div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:14px; color:var(--muted); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em;">Server Tests — Jest + Supertest</h3>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-jest">Jest</span>
+        <span class="suite-file">server/src/__tests__/auth.test.js</span>
+        <span class="suite-lines">166 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Register creates user and returns tokens</div>
+        <div class="test-case">Duplicate email returns 409 error</div>
+        <div class="test-case">Login returns accessToken + sets refreshToken cookie</div>
+        <div class="test-case">Refresh returns new accessToken from valid cookie</div>
+        <div class="test-case">Logout clears refreshToken cookie</div>
+      </div>
+    </div>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-jest">Jest</span>
+        <span class="suite-file">server/src/__tests__/boards.test.js</span>
+        <span class="suite-lines">206 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">GET /boards returns only the authenticated user's boards</div>
+        <div class="test-case">POST /boards creates board with CUID, validates title</div>
+        <div class="test-case">GET /boards/:id returns nested lists and cards</div>
+        <div class="test-case">PATCH + DELETE enforce ownership — other users get 403</div>
+      </div>
+    </div>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-jest">Jest</span>
+        <span class="suite-file">server/src/__tests__/cards.test.js</span>
+        <span class="suite-lines">408 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Create / update / delete cards with float-based positioning</div>
+        <div class="test-case">Labels CRUD with color validation</div>
+        <div class="test-case">Checklists and items CRUD, toggle checked state</div>
+        <div class="test-case">Cascade deletion: deleting card removes labels and checklists</div>
+      </div>
+    </div>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-jest">Jest</span>
+        <span class="suite-file">server/src/__tests__/middleware.test.js</span>
+        <span class="suite-lines">71 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Rejects requests with no Authorization header</div>
+        <div class="test-case">Rejects malformed, expired, and wrong-secret tokens</div>
+        <div class="test-case">Requires Bearer prefix format</div>
+      </div>
+    </div>
+
+    <h3 style="margin: 28px 0 14px; color:var(--muted); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em;">Client Tests — Vitest + React Testing Library</h3>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-vitest">Vitest</span>
+        <span class="suite-file">client/src/__tests__/AuthContext.test.jsx</span>
+        <span class="suite-lines">199 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Token refresh on mount stores token in React state</div>
+        <div class="test-case">login() / register() / logout() update user state correctly</div>
+        <div class="test-case">Refresh failure redirects to /login</div>
+      </div>
+    </div>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-vitest">Vitest</span>
+        <span class="suite-file">client/src/__tests__/CardModal.test.jsx</span>
+        <span class="suite-lines">356 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Renders full card data: title, description, due date, labels, checklists</div>
+        <div class="test-case">Inline editing for title, description, and due date</div>
+        <div class="test-case">Add / delete labels with color picker</div>
+        <div class="test-case">Checklist items: add, check, delete</div>
+        <div class="test-case">Close on Escape key or backdrop click</div>
+      </div>
+    </div>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-vitest">Vitest</span>
+        <span class="suite-file">client/src/__tests__/DueDateBadge.test.jsx</span>
+        <span class="suite-lines">86 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Red badge for overdue dates</div>
+        <div class="test-case">Yellow badge for dates due within 5 days</div>
+        <div class="test-case">Hidden when dueDate is null</div>
+      </div>
+    </div>
+
+    <h3 style="margin: 28px 0 14px; color:var(--muted); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em;">E2E Tests — Playwright</h3>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-playwright">Playwright</span>
+        <span class="suite-file">e2e/tests/auth.spec.ts</span>
+        <span class="suite-lines">70 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Register → auto-redirect to /boards</div>
+        <div class="test-case">Duplicate email shows error message</div>
+        <div class="test-case">Unauthenticated user redirected to /login</div>
+      </div>
+    </div>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-playwright">Playwright</span>
+        <span class="suite-file">e2e/tests/lists-cards.spec.ts</span>
+        <span class="suite-lines">93 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Create list → create card → edit card title</div>
+        <div class="test-case">Drag card between lists</div>
+        <div class="test-case">Drag to reorder lists</div>
+      </div>
+    </div>
+
+    <div class="test-suite">
+      <div class="suite-header">
+        <span class="suite-tag tag-playwright">Playwright</span>
+        <span class="suite-file">e2e/tests/card-detail.spec.ts</span>
+        <span class="suite-lines">152 lines</span>
+      </div>
+      <div class="suite-cases">
+        <div class="test-case">Open modal, edit title, add description</div>
+        <div class="test-case">Set due date with date picker</div>
+        <div class="test-case">Add label with color picker, delete label</div>
+        <div class="test-case">Add checklist, create items, toggle completion</div>
+        <div class="test-case">Close modal on Escape key</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Trello Clone — Portfolio Project &nbsp;·&nbsp; React + Express + PostgreSQL
+</footer>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
